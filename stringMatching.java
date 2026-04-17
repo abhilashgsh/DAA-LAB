@@ -1,0 +1,31 @@
+public class stringMatching {
+
+    public static void search(String text, String pattern) {
+        int n = text.length();
+        int m = pattern.length();
+
+        // Loop through text
+        for (int i = 0; i <= n - m; i++) {
+            int j;
+
+            // Compare pattern with current substring
+            for (j = 0; j < m; j++) {
+                if (text.charAt(i + j) != pattern.charAt(j)) {
+                    break;
+                }
+            }
+
+            // If pattern found
+            if (j == m) {
+                System.out.println("Pattern found at index " + i);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        String text = "AABAACAADAABAABA";
+        String pattern = "AABA";
+
+        search(text, pattern);
+    }
+}
